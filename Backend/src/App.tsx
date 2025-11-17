@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { BookCatalog } from "./components/BookCatalog";
 import { BookDetails } from "./components/BookDetails";
-import { ReadingList } from "./components/ReadingList";
-import { Library, BookMarked, Search } from "lucide-react";
+// import { ReadingList } from "./components/AddBook";
+import { Library, BookMarked, Search, PenLine, Trash, Plus } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Input } from "./components/ui/input";
+import AddBook from "./components/AddBook";
+// import 
 
 export interface Book {
   id: string;
@@ -177,9 +179,11 @@ export default function App() {
               <Library className="w-4 h-4 mr-2" />
               Catalog
             </TabsTrigger>
-            <TabsTrigger value="reading-list">
-              <BookMarked className="w-4 h-4 mr-2" />
-              My Reading List ({readingList.length})
+            <TabsTrigger value="add_book">
+              <Trash />
+              <Plus />
+              <PenLine className="w-4 h-4 mr-2" />
+              Add book
             </TabsTrigger>
           </TabsList>
 
@@ -193,12 +197,14 @@ export default function App() {
             />
           </TabsContent>
 
-          <TabsContent value="reading-list">
-            <ReadingList
+          <TabsContent value="add_book">
+            {/* <ReadingList
               books={readingListBooks}
               selectedBook={selectedBook}
               onSelectBook={setSelectedBook}
               onRemoveFromList={toggleReadingList}
+            /> */}
+            <AddBook
             />
           </TabsContent>
         </Tabs>
